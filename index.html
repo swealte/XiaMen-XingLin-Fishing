@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>杏林鱼口 · 厦门集美钓鱼天气</title>
+<meta name="description" content="固定定位厦门集美杏林的钓鱼天气助手：实时天气、潮汐、鱼口评分与钓法建议。">
+<meta name="theme-color" content="#06121c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="杏林鱼口">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M5 16c4.2-5.2 9.4-7.2 14.4-5 2 .9 3.6 2.5 4.6 4.2-1 1.7-2.6 3.3-4.6 4.2-5 2.2-10.2.2-14.4-5Z" fill="currentColor" opacity=".92"/>
+          <path d="M23.8 15.2 28 11.6v8.8l-4.2-3.6Z" fill="currentColor"/>
+          <circle cx="10.6" cy="14.4" r="1.15" fill="#06121c"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>杏林鱼口</h1>
+        <p id="placeLine">厦门 · 集美 · 杏林</p>
+      </div>
+    </div>
+    <button id="refreshBtn" class="icon-btn" type="button" aria-label="刷新数据" title="刷新">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+        <path d="M21 3v6h-6"/>
+      </svg>
+    </button>
+  </header>
+
+  <div id="banner" class="banner" hidden></div>
+
+  <main>
+    <section class="card hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="hero-main">
+        <div class="score-wrap" id="scoreWrap">
+          <svg class="score-ring" viewBox="0 0 132 132" aria-hidden="true">
+            <circle class="ring-bg" cx="66" cy="66" r="58"/>
+            <circle class="ring-fg" id="ringFg" cx="66" cy="66" r="58"/>
+          </svg>
+          <div class="score-num">
+            <span id="scoreValue">--</span>
+            <small>分</small>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <span class="pill" id="verdictPill">正在看天</span>
+          <h2 id="verdictTitle">正在读取杏林天气…</h2>
+          <p id="verdictSub">第一次加载大约需要两秒</p>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div><b id="metaTemp">--°</b><span>气温</span></div>
+        <div><b id="metaWeather">--</b><span>天气</span></div>
+        <div><b id="metaWind">--</b><span>风</span></div>
+        <div><b id="metaPressure">--</b><span>气压</span></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>未来 12 小时</h3>
+        <span class="tag" id="bestWindowTag">最佳 --</span>
+      </div>
+      <div class="timeline" id="timeline"></div>
+      <div class="hour-detail" id="hourDetail">点一个时段看细节</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>潮汐</h3>
+        <span class="tag" id="tideState">--</span>
+      </div>
+      <div class="tide-chart" id="tideChart"></div>
+      <div class="tide-stats" id="tideStats"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>今天怎么钓</h3>
+        <span class="tag ghost" id="recType">--</span>
+      </div>
+      <div id="recommend" class="recommend"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h3>为什么是这个分</h3></div>
+      <ul class="reasons" id="reasons"></ul>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>参考钓点</h3>
+        <span class="tag ghost">非精确坐标</span>
+      </div>
+      <div class="spots" id="spots"></div>
+      <p class="fineprint">集杏海堤内水域按规定禁钓；桥墩、码头、保护区以现场告示为准。出门先看天、看浪、看同伴。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3>因子拆解</h3>
+        <span class="tag ghost" id="factorType">海边</span>
+      </div>
+      <div class="factors" id="factors"></div>
+      <p class="fineprint sun-line" id="sunline"></p>
+    </section>
+
+    <button id="installBtn" class="install-btn" type="button" hidden>添加到主屏幕</button>
+
+    <footer class="footer">
+      <p>数据：<a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> 天气 + 海洋（潮位、海温、浪高）。</p>
+      <p>定位固定为厦门集美杏林，不读取手机定位。评分为经验模型，不保证鱼获；注意安全与禁钓规定。</p>
+      <p id="updatedAt">尚未更新</p>
+    </footer>
+  </main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">需要开启 JavaScript 才能看天气和潮汐。</p></noscript>
+<script src="./app.js" defer></script>
+</body>
+</html>
